@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>M·adrid — Expériences Extraordinaires</title>
+<meta name="description" content="Créez des moments inoubliables à Madrid. Demandes en mariage, célébrations premium, escapades romantiques."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --noir:    #090806;
+  --deep:    #131110;
+  --warm:    #1c1813;
+  --gold:    #c09a6b;
+  --gold-lt: #d4b896;
+  --gold-dk: #8a6d49;
+  --cream:   #f4ede3;
+  --muted:   #7a6e64;
+  --white:   #fdfaf6;
+  --trans:   all .5s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23c09a6b'/%3E%3C/svg%3E") 5 5, auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* ── CURSOR ── */
+
+
+/* ── NOISE ── */
+body::before{content:'';position:fixed;inset:0;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;opacity:.5}
+
+/* ── LANG TOGGLE ── */
+.lang-bar{display:flex;gap:.2rem;background:rgba(9,8,6,.5);border:1px solid rgba(192,154,107,.2);border-radius:2rem;padding:.22rem .3rem}
+.lang-bar button{background:none;border:none;font-family:'Jost',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:.22rem .6rem;border-radius:2rem;transition:var(--trans)}
+.lang-bar button.on{background:var(--gold);color:var(--noir)}
+
+/* ── NAV ── */
+nav{position:fixed;inset:0 0 auto 0;z-index:400;display:flex;align-items:center;justify-content:space-between;padding:1.6rem 3rem;transition:var(--trans)}
+nav.scrolled{background:rgba(9,8,6,.92);backdrop-filter:blur(18px);padding:1rem 3rem;border-bottom:1px solid rgba(192,154,107,.12)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:300;letter-spacing:.14em;color:var(--cream)}
+.logo b{color:var(--gold);font-weight:400}
+.nav-links{display:flex;align-items:center;gap:2.5rem}
+.nav-links a{font-size:.68rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:var(--trans);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-.3rem;left:0;width:0;height:1px;background:var(--gold);transition:width .4s ease}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{color:var(--gold)!important;border:1px solid rgba(192,154,107,.4)!important;padding:.55rem 1.4rem!important;border-radius:2rem;transition:var(--trans)!important}
+.nav-cta:hover{background:var(--gold)!important;color:var(--noir)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:.5rem}
+.hamburger span{display:block;width:22px;height:1px;background:var(--cream);transition:var(--trans)}
+
+/* ── MOBILE MENU ── */
+.m-menu{position:fixed;inset:0;z-index:450;background:rgba(9,8,6,.97);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.m-menu.open{opacity:1;pointer-events:all}
+.m-menu a{font-family:'Playfair Display',serif;font-size:2rem;color:var(--cream);transition:color .3s}
+.m-menu a:hover{color:var(--gold)}
+.m-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--muted);font-size:1.6rem;line-height:1}
+
+/* ── HERO ── */
+#hero{height:100vh;min-height:640px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-scene{position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 60% 40%, rgba(120,80,40,.35) 0%, transparent 60%),
+  radial-gradient(ellipse 50% 80% at 20% 80%, rgba(80,50,25,.3) 0%, transparent 55%),
+  radial-gradient(ellipse 90% 50% at 50% 0%, rgba(60,40,20,.4) 0%, transparent 50%),
+  linear-gradient(160deg, #1a1208 0%, #0a0804 40%, #141008 70%, #0d0b07 100%);
+  animation:sceneShift 14s ease-in-out infinite alternate}
+@keyframes sceneShift{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+.hero-deco{position:absolute;inset:0;overflow:hidden}
+.hero-deco::before{content:'';position:absolute;top:-20%;left:-10%;width:70%;aspect-ratio:1;border:1px solid rgba(192,154,107,.06);border-radius:50%;animation:rot 60s linear infinite}
+.hero-deco::after{content:'';position:absolute;bottom:-30%;right:-15%;width:80%;aspect-ratio:1;border:1px solid rgba(192,154,107,.04);border-radius:50%;animation:rot 90s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(9,8,6,.7) 100%)}
+.hero-bottom{position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to bottom,transparent,var(--noir))}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:820px;padding:0 2rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.9rem;margin-bottom:2rem;animation:up .8s .3s ease both}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:36px;height:1px;background:var(--gold)}
+.eyebrow{font-family:'Jost',sans-serif;font-size:.67rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.6rem);font-weight:400;line-height:1.08;color:var(--white);margin-bottom:1.5rem;animation:up .9s .5s ease forwards}
+.hero-h1 em{font-style:italic;color:var(--gold-lt)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2vw,1.3rem);font-style:italic;font-weight:300;color:rgba(244,237,227,.72);max-width:500px;margin:0 auto 3rem;animation:up .9s .7s ease forwards}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:up .9s .9s ease forwards}
+.btn-p{display:inline-flex;align-items:center;gap:.55rem;background:var(--gold);color:var(--noir);font-family:'Jost',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:.9rem 2.2rem;border-radius:3rem;border:none;transition:var(--trans)}
+.btn-p:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 12px 40px rgba(192,154,107,.3)}
+.btn-o{display:inline-flex;align-items:center;gap:.55rem;background:transparent;color:var(--cream);font-family:'Jost',sans-serif;font-size:.68rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;padding:.9rem 2.2rem;border-radius:3rem;border:1px solid rgba(244,237,227,.3);transition:var(--trans)}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:up 1s 1.3s ease forwards}
+.hero-scroll span{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ── SECTIONS ── */
+.section{position:relative;z-index:2}
+.container{max-width:1180px;margin:0 auto;padding:0 2.5rem}
+.s-header{text-align:center;margin-bottom:4rem}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.1rem);font-weight:400;margin-top:.7rem;line-height:1.15}
+.s-title em{font-style:italic;color:var(--gold)}
+.gold-rule{display:block;width:44px;height:1px;background:var(--gold);margin:1.5rem auto 0}
+
+/* ── INTRO ── */
+#intro{padding:6rem 0;background:var(--deep);border-bottom:1px solid rgba(192,154,107,.1)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.intro-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,2.8vw,2.3rem);font-style:italic;font-weight:300;line-height:1.35;color:var(--cream)}
+.intro-quote strong{font-style:normal;color:var(--gold);font-weight:400}
+.intro-body p{font-size:.93rem;color:rgba(244,237,227,.68);line-height:1.95}
+.intro-body p+p{margin-top:1.1rem}
+.intro-body em{font-family:'Cormorant Garamond',serif;font-size:1.05em;color:var(--gold-lt);font-style:italic}
+.stats{display:flex;gap:2.8rem;margin-top:2.5rem}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--gold);line-height:1}
+.stat-n sup{font-size:1.2rem}
+.stat-l{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+/* ── OCCASIONS ── */
+#occasions{padding:8rem 0;background:var(--noir)}
+.occ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.occ-card{position:relative;overflow:hidden;aspect-ratio:3/4}
+.occ-card:first-child{grid-column:span 2;aspect-ratio:16/9}
+.occ-bg{position:absolute;inset:0;transition:transform .85s cubic-bezier(.4,0,.2,1)}
+.occ-card:hover .occ-bg{transform:scale(1.07)}
+.occ-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,8,6,.92) 0%,rgba(9,8,6,.25) 55%,transparent 100%);transition:var(--trans)}
+.occ-card:hover .occ-ov{background:linear-gradient(to top,rgba(9,8,6,.96) 0%,rgba(9,8,6,.45) 65%,rgba(9,8,6,.1) 100%)}
+.occ-body{position:absolute;bottom:0;left:0;right:0;padding:1.8rem}
+.occ-icon{font-size:1.4rem;margin-bottom:.6rem;opacity:.85}
+.occ-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--white);margin-bottom:.3rem}
+.occ-sub{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:0;transform:translateY(6px);transition:var(--trans)}
+.occ-card:hover .occ-sub{opacity:1;transform:translateY(0)}
+.occ-arr{position:absolute;top:1.4rem;right:1.4rem;width:34px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:.85rem;opacity:0;transform:translateX(-6px);transition:var(--trans)}
+.occ-card:hover .occ-arr{opacity:1;transform:translateX(0)}
+
+.occ-bg-1{background:radial-gradient(ellipse 80% 60% at 65% 40%,rgba(220,160,60,.28) 0%,transparent 65%),linear-gradient(145deg,#2a1a0a 0%,#1a0e06 40%,#3a2010 65%,#1c1008 100%)}
+.occ-bg-2{background:radial-gradient(ellipse at 35% 55%,rgba(70,130,200,.22) 0%,transparent 60%),linear-gradient(155deg,#0a1422 0%,#060e18 45%,#102034 65%,#080e1a 100%)}
+.occ-bg-3{background:radial-gradient(ellipse at 60% 35%,rgba(200,70,70,.22) 0%,transparent 55%),linear-gradient(125deg,#200a0a 0%,#160606 40%,#2e1212 65%,#140808 100%)}
+.occ-bg-4{background:radial-gradient(ellipse at 45% 50%,rgba(70,170,70,.18) 0%,transparent 60%),linear-gradient(145deg,#0a1a0a 0%,#081208 40%,#103010 65%,#0a140a 100%)}
+.occ-bg-5{background:radial-gradient(ellipse at 60% 40%,rgba(200,170,50,.2) 0%,transparent 55%),linear-gradient(135deg,#1a1a0a 0%,#101006 40%,#2a2812 65%,#141008 100%)}
+
+/* ── EXPERIENCES ── */
+#experiences{padding:8rem 0;background:var(--deep)}
+.filter-bar{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.f-btn{background:transparent;border:1px solid rgba(192,154,107,.22);color:var(--muted);font-family:'Jost',sans-serif;font-size:.65rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;padding:.48rem 1.25rem;border-radius:2rem;transition:var(--trans)}
+.f-btn.on,.f-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--noir)}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.exp-card{position:relative;overflow:hidden;border-radius:.25rem;min-height:240px}
+.exp-card:nth-child(1){grid-column:span 2;grid-row:span 2;min-height:460px}
+.exp-card:nth-child(4){grid-column:span 2}
+.exp-scene{position:absolute;inset:0;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.exp-card:hover .exp-scene{transform:scale(1.06)}
+.exp-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,8,6,.88) 0%,transparent 60%)}
+.exp-meta{position:absolute;bottom:1.4rem;left:1.4rem;right:1.4rem}
+.exp-tag{display:inline-block;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(192,154,107,.18);border:1px solid rgba(192,154,107,.3);color:var(--gold);padding:.22rem .65rem;border-radius:2rem;margin-bottom:.55rem}
+.exp-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--white);line-height:1.3}
+
+.es-1{background:radial-gradient(ellipse 70% 55% at 60% 35%,rgba(180,120,40,.32) 0%,transparent 65%),linear-gradient(145deg,#1e1208 0%,#2e1c0c 35%,#1c1208 65%,#140e06 100%)}
+.es-2{background:radial-gradient(ellipse at 40% 40%,rgba(90,140,210,.22) 0%,transparent 60%),linear-gradient(160deg,#0a1420 0%,#0d1a28 50%,#081018 100%)}
+.es-3{background:radial-gradient(ellipse at 55% 45%,rgba(210,70,70,.22) 0%,transparent 55%),linear-gradient(130deg,#200a0a 0%,#2e1010 45%,#180808 100%)}
+.es-4{background:radial-gradient(ellipse at 50% 50%,rgba(70,180,70,.18) 0%,transparent 60%),linear-gradient(150deg,#0a180a 0%,#102010 40%,#0a140a 100%)}
+.es-5{background:radial-gradient(ellipse at 45% 40%,rgba(200,170,55,.2) 0%,transparent 55%),linear-gradient(135deg,#1a1408 0%,#241e0c 50%,#141008 100%)}
+.es-6{background:radial-gradient(ellipse at 55% 35%,rgba(110,70,200,.22) 0%,transparent 55%),linear-gradient(150deg,#0e0a1a 0%,#160e24 45%,#0a0814 100%)}
+
+/* ── REVIEWS ── */
+#reviews{padding:8rem 0;background:var(--noir);overflow:hidden}
+.marquee-wrap{overflow:hidden;padding:1rem 0 3rem}
+.marquee{display:flex;gap:1.5rem;width:max-content;animation:mq 42s linear infinite}
+.marquee:hover{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rev-card{width:350px;flex-shrink:0;background:var(--warm);border:1px solid rgba(192,154,107,.1);border-radius:.4rem;padding:1.8rem}
+.rev-stars{color:var(--gold);font-size:.85rem;letter-spacing:.08em;margin-bottom:.9rem}
+.rev-text{font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-style:italic;color:rgba(244,237,227,.82);line-height:1.65;margin-bottom:1.4rem}
+.rev-author{display:flex;align-items:center;gap:.8rem}
+.rev-av{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.82rem;color:var(--noir);font-weight:500;flex-shrink:0}
+.rev-name{font-size:.78rem;font-weight:500}
+.rev-occ{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
+/* ── ABOUT ── */
+#about{padding:8rem 0;background:var(--deep)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-visual{position:relative}
+.about-main{width:100%;aspect-ratio:3/4;border-radius:.25rem;background:radial-gradient(ellipse 70% 60% at 55% 40%,rgba(180,120,50,.25),transparent 65%),linear-gradient(145deg,#1a1008 0%,#2a1c10 30%,#1e1408 60%,#120e06 100%);overflow:hidden;position:relative}
+.about-main::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(9,8,6,.65) 100%)}
+.about-accent{position:absolute;bottom:-2rem;right:-2rem;width:52%;aspect-ratio:1;background:radial-gradient(ellipse at 45% 45%,rgba(90,140,200,.3),transparent 60%),linear-gradient(135deg,#0a1420 0%,#0d1c2e 50%,#081018 100%);border:4px solid var(--deep);border-radius:.25rem;overflow:hidden}
+.about-badge{position:absolute;top:2rem;left:-2rem;width:86px;height:86px;background:var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--noir)}
+.about-badge-n{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1}
+.about-badge-l{font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.4;margin-top:.2rem}
+.about-text h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;margin-bottom:1.5rem}
+.about-text h2 em{font-style:italic;color:var(--gold)}
+.about-text p{font-size:.93rem;color:rgba(244,237,227,.68);line-height:1.95;margin-bottom:1.1rem}
+.about-text em{font-family:'Cormorant Garamond',serif;font-size:1.05em;color:var(--gold-lt);font-style:italic}
+.trust{display:flex;flex-wrap:wrap;gap:1.3rem;align-items:center;margin-top:2.8rem;padding-top:2.2rem;border-top:1px solid rgba(192,154,107,.12)}
+.trust-lbl{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:.3rem}
+.trust-name{font-family:'Cormorant Garamond',serif;font-size:.92rem;font-weight:500;letter-spacing:.07em;color:rgba(244,237,227,.28);transition:var(--trans)}
+.trust-name:hover{color:rgba(244,237,227,.6)}
+
+/* ── BLOG ── */
+#blog{padding:8rem 0;background:var(--noir)}
+.blog-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.5rem}
+.b-card{overflow:hidden;border-radius:.25rem;background:var(--warm);transition:transform .45s ease}
+.b-card:hover{transform:translateY(-5px)}
+.b-img{width:100%;height:200px;position:relative;overflow:hidden}
+.b-card:first-child .b-img{height:260px}
+.b-scene{position:absolute;inset:0;transition:transform .65s ease}
+.b-card:hover .b-scene{transform:scale(1.05)}
+.b-body{padding:1.4rem}
+.b-tag{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.b-title{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:500;line-height:1.4;color:var(--cream);margin-bottom:.7rem}
+.b-card:first-child .b-title{font-size:1.3rem}
+.b-meta{font-size:.65rem;letter-spacing:.07em;color:var(--muted)}
+
+.bs-1{background:radial-gradient(ellipse at 60% 40%,rgba(200,140,55,.28),transparent 60%),linear-gradient(140deg,#1e1008 0%,#2c1a0a 40%,#180e06 100%)}
+.bs-2{background:radial-gradient(ellipse at 45% 45%,rgba(200,70,90,.22),transparent 55%),linear-gradient(160deg,#1a0a0e 0%,#2a1014 45%,#140808 100%)}
+.bs-3{background:radial-gradient(ellipse at 50% 40%,rgba(70,140,200,.22),transparent 55%),linear-gradient(145deg,#0e1418 0%,#142030 45%,#0a0e14 100%)}
+
+/* ── CONTACT ── */
+#contact{padding:8rem 0;background:linear-gradient(135deg,var(--noir) 0%,var(--warm) 50%,var(--noir) 100%);position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;top:-40%;left:-5%;width:60%;aspect-ratio:1;background:radial-gradient(circle,rgba(192,154,107,.07) 0%,transparent 70%);pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5.5rem;align-items:start}
+.c-head{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;margin-bottom:1.4rem}
+.c-head em{font-style:italic;color:var(--gold)}
+.c-detail{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
+.c-icon{width:38px;height:38px;border:1px solid rgba(192,154,107,.28);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--gold);flex-shrink:0}
+.c-lbl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.c-val{font-size:.83rem;color:rgba(244,237,227,.7)}
+.c-promise{margin-top:2.2rem;padding:1.4rem;background:rgba(192,154,107,.07);border:1px solid rgba(192,154,107,.18);border-radius:.4rem}
+.c-form{display:grid;gap:.9rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.f-group{display:flex;flex-direction:column;gap:.35rem}
+.f-label{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.f-input,.f-select,.f-area{background:rgba(255,255,255,.04);border:1px solid rgba(192,154,107,.17);border-radius:.25rem;padding:.8rem .95rem;color:var(--cream);font-family:'Jost',sans-serif;font-size:.87rem;outline:none;transition:var(--trans)}
+.f-input:focus,.f-select:focus,.f-area:focus{border-color:var(--gold);background:rgba(192,154,107,.06)}
+.f-select{appearance:none}
+.f-area{resize:vertical;min-height:95px}
+.f-input::placeholder,.f-area::placeholder{color:rgba(244,237,227,.2)}
+.f-submit{background:var(--gold);color:var(--noir);font-family:'Jost',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:.95rem 2.4rem;border-radius:3rem;border:none;transition:var(--trans);justify-self:start;margin-top:.3rem}
+.f-submit:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 10px 28px rgba(192,154,107,.25)}
+
+/* ── FOOTER ── */
+footer{background:var(--noir);border-top:1px solid rgba(192,154,107,.09);padding:4rem 0 2rem;position:relative;z-index:2}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.8rem;margin-bottom:3.5rem}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;letter-spacing:.14em;margin-bottom:.9rem}
+.footer-logo b{color:var(--gold);font-weight:400}
+.footer-brand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:230px}
+.f-col h4{font-family:'Jost',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.f-col li{margin-bottom:.55rem}
+.f-col a{font-size:.8rem;color:var(--muted);transition:var(--trans)}
+.f-col a:hover{color:var(--cream)}
+.footer-bottom{padding-top:1.8rem;border-top:1px solid rgba(192,154,107,.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy,.footer-legal a{font-size:.7rem;color:var(--muted);letter-spacing:.05em}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a:hover{color:var(--cream)}
+
+/* ── WHATSAPP FAB ── */
+.wa-fab{position:fixed;bottom:2rem;right:2rem;z-index:500;width:54px;height:54px;background:#25D366;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:var(--trans);animation:waPulse 3s ease-in-out infinite}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,.5)}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.35)}50%{box-shadow:0 4px 32px rgba(37,211,102,.6)}}
+.wa-fab svg{width:26px;height:26px;fill:white}
+.wa-tip{position:absolute;right:64px;top:50%;transform:translateY(-50%) translateX(8px);background:var(--warm);border:1px solid rgba(192,154,107,.18);color:var(--cream);font-size:.72rem;white-space:nowrap;padding:.38rem .85rem;border-radius:.25rem;opacity:0;transition:var(--trans);pointer-events:none}
+.wa-fab:hover .wa-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* ── REVEAL ── */
+.reveal{opacity:1;transform:translateY(0);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .intro-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .about-accent{right:0;bottom:-1.5rem;width:44%}
+  .exp-grid{grid-template-columns:repeat(2,1fr)}
+  .exp-card:nth-child(1){grid-column:span 2;grid-row:span 1;min-height:320px}
+  .exp-card:nth-child(4){grid-column:span 2}
+  .blog-grid{grid-template-columns:1fr 1fr}
+  .b-card:first-child{grid-column:span 2}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+a:hover, button:hover { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%23d4b896'/%3E%3C/svg%3E") 6 6, pointer }
+@media(max-width:768px){
+  nav{padding:1.1rem 1.5rem}
+  nav.scrolled{padding:.75rem 1.5rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  
+  .occ-grid{grid-template-columns:1fr}
+  .occ-card:first-child{grid-column:span 1;aspect-ratio:16/9}
+  .occ-card{aspect-ratio:16/9}
+  .f-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .exp-grid{grid-template-columns:1fr}
+  .exp-card:nth-child(1),.exp-card:nth-child(4){grid-column:span 1}
+  .blog-grid{grid-template-columns:1fr}
+  .b-card:first-child{grid-column:span 1}
+  .stats{gap:1.5rem}
+  .container{padding:0 1.4rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">M<b>·</b>adrid</a>
+  <ul class="nav-links">
+    <li><a href="#intro"       data-fr="L'Agence"              data-es="La Agencia">L'Agence</a></li>
+    <li><a href="#occasions"   data-fr="Occasions"             data-es="Ocasiones">Occasions</a></li>
+    <li><a href="#experiences" data-fr="Expériences"           data-es="Experiencias">Expériences</a></li>
+    <li><a href="#blog"        data-fr="Blog"                  data-es="Blog">Blog</a></li>
+    <li><a href="#contact" class="nav-cta" data-fr="Créer mon expérience" data-es="Crear mi experiencia">Créer mon expérience</a></li>
+  </ul>
+  <div class="lang-bar">
+    <button class="on" onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button onclick="setLang('es')" id="btn-es">ES</button>
+  </div>
+  <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="m-menu" id="mmenu">
+  <button class="m-close" id="mclose">✕</button>
+  <a href="#intro"       onclick="cm()">L'Agence</a>
+  <a href="#occasions"   onclick="cm()">Occasions</a>
+  <a href="#experiences" onclick="cm()">Expériences</a>
+  <a href="#reviews"     onclick="cm()">Témoignages</a>
+  <a href="#blog"        onclick="cm()">Blog</a>
+  <a href="#contact"     onclick="cm()" style="color:var(--gold)">Créer mon expérience →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-scene"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-bottom"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="eyebrow" data-fr="Madrid · Expériences Exclusives" data-es="Madrid · Experiencias Exclusivas">Madrid · Expériences Exclusives</span></div>
+    <h1 class="hero-h1" data-fr="Des moments qui<br><em>transcendent</em><br>l'ordinaire" data-es="Momentos que<br><em>trascienden</em><br>lo ordinario">Des moments qui<br><em>transcendent</em><br>l'ordinaire</h1>
+    <p class="hero-sub" data-fr="Nous orchestrons des expériences sur-mesure à Madrid — de la demande en mariage à la célébration intime." data-es="Orquestamos experiencias a medida en Madrid — desde la propuesta de matrimonio hasta la celebración íntima.">Nous orchestrons des expériences sur-mesure à Madrid — de la demande en mariage à la célébration intime.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p" data-fr="✦ Créer mon expérience" data-es="✦ Crear mi experiencia">✦ Créer mon expérience</a>
+      <a href="#occasions" class="btn-o" data-fr="Découvrir les occasions" data-es="Descubrir las ocasiones">Découvrir les occasions</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span data-fr="Défiler" data-es="Scroll">Défiler</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- INTRO -->
+<section id="intro" class="section">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="reveal">
+        <p class="eyebrow" data-fr="Destination Madrid" data-es="Destino Madrid">Destination Madrid</p>
+        <p class="intro-quote" style="margin-top:.8rem" data-fr="L'art de créer des souvenirs <strong>inoubliables</strong> au cœur de la ville la plus vibrante d'Europe." data-es="El arte de crear recuerdos <strong>inolvidables</strong> en el corazón de la ciudad más vibrante de Europa.">L'art de créer des souvenirs <strong>inoubliables</strong> au cœur de la ville la plus vibrante d'Europe.</p>
+        <div class="stats">
+          <div><div class="stat-n">320<sup>+</sup></div><div class="stat-l" data-fr="Expériences créées" data-es="Experiencias creadas">Expériences créées</div></div>
+          <div><div class="stat-n">98<sup>%</sup></div><div class="stat-l" data-fr="Satisfaction" data-es="Satisfacción">Satisfaction</div></div>
+          <div><div class="stat-n">12</div><div class="stat-l" data-fr="Nationalités" data-es="Nacionalidades">Nationalités</div></div>
+        </div>
+      </div>
+      <div class="intro-body reveal d2">
+        <p data-fr="Nous sommes une agence d'expériences premium basée à Madrid. Notre mission : transformer chaque instant en un souvenir gravé dans les mémoires — qu'il s'agisse d'une demande en mariage sur un rooftop secret, d'une escapade romantique, ou d'une célébration intime entre proches." data-es="Somos una agencia de experiencias premium con sede en Madrid. Nuestra misión: transformar cada instante en un recuerdo — ya sea una propuesta en una azotea secreta, una escapada romántica, o una celebración íntima.">Nous sommes une agence d'expériences premium basée à Madrid. Notre mission : transformer chaque instant en un souvenir gravé dans les mémoires — qu'il s'agisse d'une demande en mariage sur un rooftop secret, d'une escapade romantique, ou d'une célébration intime entre proches.</p>
+        <p><em data-fr="Chaque détail compte. Chaque émotion est orchestrée." data-es="Cada detalle importa. Cada emoción es orquestada.">Chaque détail compte. Chaque émotion est orchestrée.</em></p>
+        <div style="margin-top:2rem"><a href="#about" class="btn-o" data-fr="Notre histoire →" data-es="Nuestra historia →">Notre histoire →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section id="occasions" class="section">
+  <div class="container">
+    <div class="s-header reveal">
+      <p class="eyebrow" data-fr="Pour chaque moment" data-es="Para cada momento">Pour chaque moment</p>
+      <h2 class="s-title" data-fr="Choisissez votre <em>occasion</em>" data-es="Elige tu <em>ocasión</em>">Choisissez votre <em>occasion</em></h2>
+      <span class="gold-rule"></span>
+    </div>
+  </div>
+  <div class="occ-grid reveal">
+    <div class="occ-card"><div class="occ-bg occ-bg-1"></div><div class="occ-ov"></div><div class="occ-body"><div class="occ-icon">💍</div><h3 class="occ-title" data-fr="Demandes en Mariage" data-es="Propuestas de Matrimonio">Demandes en Mariage</h3><div class="occ-sub" data-fr="Orchestrer le OUI parfait" data-es="Orquestar el SÍ perfecto">Orchestrer le OUI parfait</div></div><div class="occ-arr">→</div></div>
+    <div class="occ-card"><div class="occ-bg occ-bg-2"></div><div class="occ-ov"></div><div class="occ-body"><div class="occ-icon">🥂</div><h3 class="occ-title" data-fr="EVJF / EVG" data-es="Despedidas de Soltera/o">EVJF / EVG</h3><div class="occ-sub" data-fr="La nuit de votre vie" data-es="La noche de tu vida">La nuit de votre vie</div></div><div class="occ-arr">→</div></div>
+    <div class="occ-card"><div class="occ-bg occ-bg-3"></div><div class="occ-ov"></div><div class="occ-body"><div class="occ-icon">❤️</div><h3 class="occ-title" data-fr="Escapades Romantiques" data-es="Escapadas Románticas">Escapades Romantiques</h3><div class="occ-sub" data-fr="Intimité & luxe à Madrid" data-es="Intimidad y lujo en Madrid">Intimité & luxe à Madrid</div></div><div class="occ-arr">→</div></div>
+    <div class="occ-card"><div class="occ-bg occ-bg-4"></div><div class="occ-ov"></div><div class="occ-body"><div class="occ-icon">🎊</div><h3 class="occ-title" data-fr="Célébrations Premium" data-es="Celebraciones Premium">Célébrations Premium</h3><div class="occ-sub" data-fr="Anniversaires & moments clés" data-es="Aniversarios y momentos clave">Anniversaires & moments clés</div></div><div class="occ-arr">→</div></div>
+    <div class="occ-card"><div class="occ-bg occ-bg-5"></div><div class="occ-ov"></div><div class="occ-body"><div class="occ-icon">🏢</div><h3 class="occ-title" data-fr="Team Building" data-es="Team Building">Team Building</h3><div class="occ-sub" data-fr="Expériences d'équipe exclusives" data-es="Experiencias de equipo exclusivas">Expériences d'équipe exclusives</div></div><div class="occ-arr">→</div></div>
+  </div>
+  <div class="container" style="text-align:center;margin-top:3rem">
+    <a href="#contact" class="btn-p reveal" data-fr="✦ Planifier mon occasion" data-es="✦ Planificar mi ocasión">✦ Planifier mon occasion</a>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences" class="section">
+  <div class="container">
+    <div class="s-header reveal">
+      <p class="eyebrow" data-fr="Catalogue d'expériences" data-es="Catálogo de experiencias">Catalogue d'expériences</p>
+      <h2 class="s-title" data-fr="Créez de l'<em>aspiration</em>" data-es="Crea <em>aspiración</em>">Créez de l'<em>aspiration</em></h2>
+      <span class="gold-rule"></span>
+    </div>
+    <div class="filter-bar reveal">
+      <button class="f-btn on">Tout</button>
+      <button class="f-btn" data-fr="Romance" data-es="Romance">Romance</button>
+      <button class="f-btn" data-fr="Célébration" data-es="Celebración">Célébration</button>
+      <button class="f-btn" data-fr="Culture" data-es="Cultura">Culture</button>
+      <button class="f-btn" data-fr="Exclusif" data-es="Exclusivo">Exclusif</button>
+      <button class="f-btn" data-fr="Unique & Insolite" data-es="Único e Inusual">Unique &amp; Insolite</button>
+    </div>
+    <div class="exp-grid reveal">
+      <div class="exp-card"><div class="exp-scene es-1"></div><div class="exp-ov"></div><div class="exp-meta"><div class="exp-tag">Romance · Exclusif</div><div class="exp-name" data-fr="Dîner privé sur un rooftop secret avec vue panoramique sur Madrid" data-es="Cena privada en azotea secreta con vistas panorámicas">Dîner privé sur un rooftop secret avec vue panoramique sur Madrid</div></div></div>
+      <div class="exp-card"><div class="exp-scene es-2"></div><div class="exp-ov"></div><div class="exp-meta"><div class="exp-tag">Culture</div><div class="exp-name" data-fr="Visite privée nocturne du Prado" data-es="Visita privada nocturna del Prado">Visite privée nocturne du Prado</div></div></div>
+      <div class="exp-card"><div class="exp-scene es-3"></div><div class="exp-ov"></div><div class="exp-meta"><div class="exp-tag">Romance</div><div class="exp-name" data-fr="Proposal setup floral dans un palais du XVIIIe" data-es="Declaración floral en palacio del siglo XVIII">Proposal setup floral dans un palais du XVIIIe</div></div></div>
+      <div class="exp-card"><div class="exp-scene es-4"></div><div class="exp-ov"></div><div class="exp-meta"><div class="exp-tag">Célébration · Unique</div><div class="exp-name" data-fr="Soirée flamenco privatisée avec chef et danseurs" data-es="Noche de flamenco privada con chef y bailarines">Soirée flamenco privatisée avec chef et danseurs</div></div></div>
+      <div class="exp-card"><div class="exp-scene es-5"></div><div class="exp-ov"></div><div class="exp-meta"><div class="exp-tag">Exclusif</div><div class="exp-name" data-fr="Shooting photo dans les ruelles cachées de Madrid" data-es="Sesión fotográfica en callejones ocultos">Shooting photo dans les ruelles cachées</div></div></div>
+      <div class="exp-card"><div class="exp-scene es-6"></div><div class="exp-ov"></div><div class="exp-meta"><div class="exp-tag">Unique &amp; Insolite</div><div class="exp-name" data-fr="Nuit de luxe avec conciergerie dédiée" data-es="Noche de lujo con conserjería dedicada">Nuit de luxe avec conciergerie dédiée</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" class="reveal">
+      <a href="#contact" class="btn-o" data-fr="Voir toutes les expériences →" data-es="Ver todas las experiencias →">Voir toutes les expériences →</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section">
+  <div class="container">
+    <div class="s-header reveal">
+      <p class="eyebrow" data-fr="Ils nous ont fait confiance" data-es="Ellos confiaron en nosotros">Ils nous ont fait confiance</p>
+      <h2 class="s-title" data-fr="Mots de nos <em>clients</em>" data-es="Palabras de nuestros <em>clientes</em>">Mots de nos <em>clients</em></h2>
+      <div style="display:flex;align-items:center;gap:.5rem;justify-content:center;margin-top:1rem">
+        <span style="color:var(--gold);font-size:.95rem">★★★★★</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--muted)">5.0 · Google Reviews</span>
+      </div>
+    </div>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Une expérience qui m'a laissée sans voix. La demande en mariage sur ce rooftop secret… je n'aurais jamais pu imaginer quelque chose d'aussi parfait."</p><div class="rev-author"><div class="rev-av">S</div><div><div class="rev-name">Sophie & Marc</div><div class="rev-occ">Demande en Mariage</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Nous avons organisé notre EVJF à Madrid avec cette agence. Chaque détail était parfait, chaque surprise mieux que la précédente. Absolument magique."</p><div class="rev-author"><div class="rev-av">L</div><div><div class="rev-name">Laura & ses amies</div><div class="rev-occ">EVJF Premium</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Ce dîner privé dans ce palais… on s'en souvient encore comme du plus beau soir de notre vie. Une attention aux détails extraordinaire."</p><div class="rev-author"><div class="rev-av">A</div><div><div class="rev-name">Antoine & Clara</div><div class="rev-occ">Escapade Romantique</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Team building inoubliable. L'équipe a su créer une cohésion incroyable tout en offrant une expérience culturelle et gastronomique au plus haut niveau."</p><div class="rev-author"><div class="rev-av">N</div><div><div class="rev-name">Nicolas, DRH</div><div class="rev-occ">Team Building Corporate</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"¡Increíble! Organizaron mi pedida de mano perfectamente en cada detalle. La ubicación, las flores, el fotógrafo… todo impecable."</p><div class="rev-author"><div class="rev-av">C</div><div><div class="rev-name">Carlos & María</div><div class="rev-occ">Propuesta de Matrimonio</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Une expérience qui m'a laissée sans voix. La demande en mariage sur ce rooftop secret… je n'aurais jamais pu imaginer quelque chose d'aussi parfait."</p><div class="rev-author"><div class="rev-av">S</div><div><div class="rev-name">Sophie & Marc</div><div class="rev-occ">Demande en Mariage</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Nous avons organisé notre EVJF à Madrid avec cette agence. Chaque détail était parfait, chaque surprise mieux que la précédente. Absolument magique."</p><div class="rev-author"><div class="rev-av">L</div><div><div class="rev-name">Laura & ses amies</div><div class="rev-occ">EVJF Premium</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Ce dîner privé dans ce palais… on s'en souvient encore comme du plus beau soir de notre vie. Une attention aux détails extraordinaire."</p><div class="rev-author"><div class="rev-av">A</div><div><div class="rev-name">Antoine & Clara</div><div class="rev-occ">Escapade Romantique</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Team building inoubliable. L'équipe a su créer une cohésion incroyable tout en offrant une expérience culturelle et gastronomique au plus haut niveau."</p><div class="rev-author"><div class="rev-av">N</div><div><div class="rev-name">Nicolas, DRH</div><div class="rev-occ">Team Building Corporate</div></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"¡Increíble! Organizaron mi pedida de mano perfectamente en cada detalle. La ubicación, las flores, el fotógrafo… todo impecable."</p><div class="rev-author"><div class="rev-av">C</div><div><div class="rev-name">Carlos & María</div><div class="rev-occ">Propuesta de Matrimonio</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-main"></div>
+        <div class="about-accent"></div>
+        <div class="about-badge"><div class="about-badge-n">5★</div><div class="about-badge-l">Google<br>Rating</div></div>
+      </div>
+      <div class="about-text reveal d2">
+        <p class="eyebrow" style="margin-bottom:.7rem" data-fr="Notre histoire" data-es="Nuestra historia">Notre histoire</p>
+        <h2 data-fr="Nés d'une passion pour <em>l'extraordinaire</em>" data-es="Nacidos de una pasión por <em>lo extraordinario</em>">Nés d'une passion pour <em>l'extraordinaire</em></h2>
+        <span class="gold-rule" style="margin-left:0;margin-bottom:2rem"></span>
+        <p data-fr="Nous ne vendons pas des activités. Nous créons des récits. Chaque expérience est pensée comme une œuvre d'art — avec une attention obsessionnelle au détail, à l'émotion et à la surprise." data-es="No vendemos actividades. Creamos narrativas. Cada experiencia está pensada como una obra de arte — con una atención obsesiva al detalle, a la emoción y a la sorpresa.">Nous ne vendons pas des activités. Nous créons des récits. Chaque expérience est pensée comme une œuvre d'art — avec une attention obsessionnelle au détail, à l'émotion et à la surprise.</p>
+        <p><em data-fr="Madrid est notre terrain de jeu, votre bonheur est notre mandat." data-es="Madrid es nuestro campo de juego, tu felicidad es nuestro mandato.">Madrid est notre terrain de jeu, votre bonheur est notre mandat.</em></p>
+        <p data-fr="Fondée par des passionnés de design d'expérience, notre agence accompagne des couples, des familles et des entreprises du monde entier pour créer des instants qui dépassent toutes les attentes." data-es="Fundada por apasionados del diseño de experiencias, acompañamos a parejas, familias y empresas de todo el mundo para crear instantes que superan todas las expectativas.">Fondée par des passionnés de design d'expérience, notre agence accompagne des couples, des familles et des entreprises du monde entier pour créer des instants qui dépassent toutes les attentes.</p>
+        <div class="trust">
+          <span class="trust-lbl" data-fr="Ils nous ont fait confiance" data-es="Confiaron en nosotros">Ils nous ont fait confiance</span>
+          <span class="trust-name">Airelles</span><span class="trust-name">Relais & Châteaux</span><span class="trust-name">Four Seasons</span><span class="trust-name">Condé Nast</span><span class="trust-name">Moët & Chandon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="section">
+  <div class="container">
+    <div class="s-header reveal">
+      <p class="eyebrow" data-fr="Inspirations & Idées" data-es="Inspiraciones e Ideas">Inspirations & Idées</p>
+      <h2 class="s-title" data-fr="Le <em>Journal</em> de Madrid" data-es="El <em>Diario</em> de Madrid">Le <em>Journal</em> de Madrid</h2>
+      <span class="gold-rule"></span>
+    </div>
+    <div class="blog-grid reveal">
+      <div class="b-card"><div class="b-img"><div class="b-scene bs-1"></div></div><div class="b-body"><div class="b-tag">Mariage · Idées</div><div class="b-title" data-fr="10 Demandes en Mariage Uniques à Madrid que vous n'avez jamais vues" data-es="10 Propuestas Únicas en Madrid que nunca has visto">10 Demandes en Mariage Uniques à Madrid que vous n'avez jamais vues</div><div class="b-meta">15 min · Mars 2025</div></div></div>
+      <div class="b-card"><div class="b-img"><div class="b-scene bs-2"></div></div><div class="b-body"><div class="b-tag">Romance</div><div class="b-title" data-fr="Les Rooftops Cachés de Madrid pour une Soirée Inoubliable" data-es="Las Azoteas Ocultas de Madrid para una Noche Inolvidable">Les Rooftops Cachés de Madrid pour une Soirée Inoubliable</div><div class="b-meta">8 min · Février 2025</div></div></div>
+      <div class="b-card"><div class="b-img"><div class="b-scene bs-3"></div></div><div class="b-body"><div class="b-tag">EVJF · Idées</div><div class="b-title" data-fr="EVJF à Madrid : Le Guide Ultime 2025" data-es="Despedida de Soltera en Madrid: La Guía Definitiva 2025">EVJF à Madrid : Le Guide Ultime 2025</div><div class="b-meta">12 min · Janvier 2025</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" class="reveal">
+      <a href="#" class="btn-o" data-fr="Tous nos articles →" data-es="Todos nuestros artículos →">Tous nos articles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:.7rem" data-fr="Débutons ensemble" data-es="Empecemos juntos">Débutons ensemble</p>
+        <h2 class="c-head" data-fr="Créez votre <em>expérience</em>" data-es="Crea tu <em>experiencia</em>">Créez votre <em>expérience</em></h2>
+        <span class="gold-rule" style="margin-left:0;margin-bottom:2rem"></span>
+        <p style="font-size:.93rem;color:rgba(244,237,227,.65);line-height:1.9;margin-bottom:2.5rem" data-fr="Partagez votre vision avec nous. Nous nous chargeons du reste — de la conception à l'exécution — pour créer le moment parfait." data-es="Comparte tu visión con nosotros. Nos encargamos del resto — del diseño a la ejecución — para crear el momento perfecto.">Partagez votre vision avec nous. Nous nous chargeons du reste — de la conception à l'exécution — pour créer le moment parfait.</p>
+        <div class="c-detail"><div class="c-icon">📍</div><div><div class="c-lbl">Location</div><div class="c-val">Madrid, España</div></div></div>
+        <div class="c-detail"><div class="c-icon">💬</div><div><div class="c-lbl">WhatsApp</div><div class="c-val">+34 600 000 000</div></div></div>
+        <div class="c-detail"><div class="c-icon">✉️</div><div><div class="c-lbl">Email</div><div class="c-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="12707d7c787d6760527f7376607b763f776a6277607b777c7177613c717d7f">[email&#160;protected]</a></div></div></div>
+        <div class="c-promise">
+          <p class="eyebrow" style="margin-bottom:.6rem">Réponse dans les 24h</p>
+          <p style="font-size:.83rem;color:rgba(244,237,227,.6)" data-fr="Nous vous répondons avec une proposition personnalisée." data-es="Le respondemos con una propuesta personalizada.">Nous vous répondons avec une proposition personnalisée.</p>
+        </div>
+      </div>
+      <div class="c-form reveal d2">
+        <div class="f-row">
+          <div class="f-group"><label class="f-label" data-fr="Prénom" data-es="Nombre">Prénom</label><input type="text" class="f-input" placeholder="Sophie"/></div>
+          <div class="f-group"><label class="f-label" data-fr="Nom" data-es="Apellido">Nom</label><input type="text" class="f-input" placeholder="Martin"/></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Email</label><input type="email" class="f-input" placeholder="sophie@email.com"/></div>
+          <div class="f-group"><label class="f-label">WhatsApp / Tél.</label><input type="tel" class="f-input" placeholder="+33 6 00 00 00 00"/></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label" data-fr="Date de l'événement" data-es="Fecha del evento">Date de l'événement</label><input type="date" class="f-input"/></div>
+          <div class="f-group"><label class="f-label" data-fr="Nombre de personnes" data-es="Nº de personas">Nombre de personnes</label><input type="number" class="f-input" placeholder="2" min="1"/></div>
+        </div>
+        <div class="f-group"><label class="f-label" data-fr="Type d'occasion" data-es="Tipo de ocasión">Type d'occasion</label>
+          <select class="f-select">
+            <option data-fr="Choisir une occasion…" data-es="Elige una ocasión…">Choisir une occasion…</option>
+            <option>Demande en Mariage</option><option>EVJF / EVG</option><option>Escapade Romantique</option><option>Célébration Premium</option><option>Team Building</option><option>Autre</option>
+          </select>
+        </div>
+        <div class="f-group"><label class="f-label" data-fr="Votre vision / Atmosphère souhaitée" data-es="Su visión / Atmósfera deseada">Votre vision / Atmosphère souhaitée</label><textarea class="f-area" placeholder="Décrivez vos envies, budget approximatif, inspirations…"></textarea></div>
+        <button class="f-submit" data-fr="✦ Envoyer ma demande" data-es="✦ Enviar mi solicitud">✦ Envoyer ma demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="footer-logo">M<b>·</b>adrid</div><p data-fr="Nous créons des expériences inoubliables au cœur de Madrid. Chaque moment, pensé pour l'éternité." data-es="Creamos experiencias inolvidables en el corazón de Madrid.">Nous créons des expériences inoubliables au cœur de Madrid. Chaque moment, pensé pour l'éternité.</p></div>
+      <div class="f-col"><h4>Occasions</h4><ul><li><a href="#">Demandes en Mariage</a></li><li><a href="#">EVJF / EVG</a></li><li><a href="#">Escapades Romantiques</a></li><li><a href="#">Team Building</a></li><li><a href="#">Célébrations Premium</a></li></ul></div>
+      <div class="f-col"><h4 data-fr="L'Agence" data-es="La Agencia">L'Agence</h4><ul><li><a href="#about" data-fr="Qui sommes-nous" data-es="Quiénes somos">Qui sommes-nous</a></li><li><a href="#experiences">Expériences</a></li><li><a href="#reviews">Témoignages</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="f-col"><h4 data-fr="Phase 2 · Bientôt" data-es="Fase 2 · Próximamente">Phase 2 · Bientôt</h4><ul><li><a href="#" data-fr="Retraites & Bien-être" data-es="Retiros & Bienestar">Retraites & Bien-être</a></li><li><a href="#" data-fr="Sessions Tarot" data-es="Sesiones de Tarot">Sessions Tarot</a></li><li><a href="#" data-fr="Cercles Féminins" data-es="Círculos Femeninos">Cercles Féminins</a></li><li><a href="#" data-fr="Méditation & Yoga" data-es="Meditación & Yoga">Méditation & Yoga</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Madrid Experiences · Tous droits réservés</div>
+      <div class="footer-legal"><a href="#">Mentions légales</a><a href="#">Confidentialité</a><a href="#">CGU</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="wa-fab" onclick="window.open('https://wa.me/34600000000','_blank')" aria-label="WhatsApp">
+  <span class="wa-tip">Discutons sur WhatsApp</span>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+
+/* ── NAV ── */
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 60); }, {passive:true});
+
+/* ── MOBILE MENU ── */
+document.getElementById('hbg').addEventListener('click', function(){ document.getElementById('mmenu').classList.add('open'); });
+document.getElementById('mclose').addEventListener('click', function(){ document.getElementById('mmenu').classList.remove('open'); });
+function cm(){ document.getElementById('mmenu').classList.remove('open'); }
+
+/* ── SCROLL REVEAL ── */
+document.querySelectorAll('.reveal').forEach(function(el){
+  new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); }
+    });
+  }, {threshold:0, rootMargin:'0px'}).observe(el);
+});
+/* Fallback: ensure everything is visible after 400ms regardless */
+setTimeout(function(){
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('on'); });
+}, 400);
+
+/* ── FILTER BUTTONS ── */
+document.querySelectorAll('.f-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.f-btn').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+  });
+});
+
+/* ── LANGUAGE ── */
+function setLang(lang){
+  document.getElementById('btn-fr').classList.toggle('on', lang==='fr');
+  document.getElementById('btn-es').classList.toggle('on', lang==='es');
+  document.querySelectorAll('[data-'+lang+']').forEach(function(el){
+    el.innerHTML = el.getAttribute('data-'+lang);
+  });
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>
